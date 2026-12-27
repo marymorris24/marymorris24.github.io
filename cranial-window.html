@@ -4,16 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Whisker Puff Device</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #2a2320;
-    --cream: #f5eee2;
-    --cream-deep: #f0e8da;
-    --pink: #fedee1;
-    --pink-deep: #facdd2;
-    --rose: #a34d5a;
-    --muted: #8a7f74;
-    --line: #e3d9c8;
+    --ink: #1f1e1b;          /* black ink */
+    --ink-soft: #3a3833;     /* body text */
+    --cream: #f3f0e6;        /* paper */
+    --grey: #6e6b64;         /* captions, labels */
+    --line: #dcd7ca;         /* grey hairline */
+    --pink: #f8d5e3;         /* pastel sticky-note pink */
+    --rose: #c22d6f;         /* pink links on cream */
+    --img-bg: #f0e8da;       /* image backing (unchanged) */
+    --img-line: #e3d9c8;     /* image border (unchanged) */
+    --display: "Lora", Georgia, serif;
+    --serif: "EB Garamond", Garamond, Georgia, serif;
+    --hand: "Caveat", "Segoe Print", cursive;
+    --formal: "Cormorant Garamond", Garamond, Georgia, serif;
     --maxw: 820px;
     --wide: 1100px;
   }
@@ -22,79 +30,116 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--cream); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased;
+    background: var(--cream); color: var(--ink-soft);
+    font-family: var(--serif); font-size: 19px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--rose); }
+
+  /* small spaced capitals, Paris Review style */
+  .caps, nav .back, nav .links a, .eyebrow, .section-label, .meta-row .k, th, .proj-nav .lbl {
+    font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.16em;
+    font-size: 0.74rem; font-weight: 500;
   }
 
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 2.5rem; }
   .wrap-wide { max-width: var(--wide); margin: 0 auto; padding: 0 2.5rem; }
 
   nav {
-    max-width: var(--wide); margin: 0 auto; padding: 2.5rem 2.5rem 0;
-    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    max-width: var(--wide); margin: 0 auto; padding: 2.2rem 2.5rem 1.4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    border-bottom: 1px solid var(--line);
   }
-  nav .name { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
-  nav .name span { color: var(--rose); }
-  nav .back { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s ease; }
+  nav .name { font-family: var(--formal); font-size: 1.9rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1; text-decoration: none; color: var(--ink); }
+  nav .back { text-decoration: none; color: var(--grey); transition: color 0.2s ease; }
   nav .back:hover { color: var(--rose); }
 
-  /* ---------- HEADER (pink panel) ---------- */
-  .header-band { background: var(--pink); margin-top: 2.5rem; padding: 4rem 0; }
-  .header-band .eyebrow {
-    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--rose); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;
+  /* ---------- HEADER: title left, subtitle on a sticky note right ---------- */
+  .header-band { padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--line); }
+  .header-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: 3rem; align-items: center; }
+  .header-band .eyebrow { grid-column: 1; color: var(--grey); margin-bottom: 1rem; }
+  .header-band h1 {
+    grid-column: 1; font-family: var(--display); font-weight: 500;
+    font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink);
   }
-  .header-band .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rose); }
-  .header-band h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 1.2rem; color: var(--ink); }
-  .header-band .sub { font-size: 1.15rem; color: #5a4038; max-width: 46ch; }
+  .header-band .sub { grid-column: 2; grid-row: 1 / span 2; margin: 0.5rem 0; }
+  .meta-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .meta-row .k { color: var(--grey); margin-bottom: 0.2rem; }
+  .meta-row .v { font-size: 1.05rem; color: var(--ink); }
 
-  .meta-row { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(163,77,90,0.25); }
-  .meta-row .item .k { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.3rem; }
-  .meta-row .item .v { font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+
+  /* ---------- TAGS (click to see related projects on the home page) ---------- */
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .tag {
+    display: inline-block; font-family: var(--serif); text-transform: uppercase; font-weight: 500;
+    font-size: 0.64rem; letter-spacing: 0.14em; line-height: 1;
+    color: var(--ink-soft); text-decoration: none;
+    border: 1px solid #cdc8bb; border-radius: 999px; padding: 0.38rem 0.7rem 0.34rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  a.tag:hover, a.tag:focus-visible { background: var(--pink); border-color: var(--rose); color: var(--ink); }
+  .tags .yr { font-size: 0.74rem; letter-spacing: 0.16em; color: var(--grey); margin-left: 0.3rem; }
 
   /* ---------- HERO IMAGE ---------- */
   .hero-img { margin: 3.5rem 0; }
-  .hero-img img { width: 35%; height: auto; display: block; background: var(--cream-deep); border-radius: 3px; margin: 0 auto; }
-  figcaption { margin-top: 0.7rem; font-size: 0.82rem; color: var(--muted); text-align: center; }
+  .hero-img img { width: 35%; height: auto; display: block; background: var(--img-bg); border-radius: 3px; margin: 0 auto; }
+  figcaption { margin-top: 0.7rem; font-size: 0.95rem; font-style: italic; color: var(--grey); text-align: center; }
 
   /* ---------- BODY CONTENT ---------- */
   .content { padding-bottom: 2rem; }
-  .content h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.01em; margin: 3rem 0 1rem; }
-  .content h2 .num { color: var(--rose); margin-right: 0.5rem; }
-  .content p { margin-bottom: 1.2rem; color: #3d332e; }
-  .content a { color: var(--rose); text-decoration: none; border-bottom: 1px solid var(--rose); }
+  .content h2 { font-family: var(--display); font-size: 1.55rem; font-weight: 500; color: var(--ink); margin: 3.2rem 0 1rem; }
+  .content h2 .num { color: var(--rose); font-family: var(--serif); font-style: italic; font-weight: 400; margin-right: 0.6rem; }
+  .content p { margin-bottom: 1.2rem; }
+  .content a { color: var(--rose); text-decoration: none; border-bottom: 1px solid var(--rose); transition: color 0.2s ease, border-color 0.2s ease; }
+  .content a:hover { color: var(--ink); border-color: var(--rose); }
   .content ul, .content ol { margin: 0 0 1.2rem 5.0rem; }
   .content li { margin-bottom: 0.4rem; }
+  .content li::marker { color: var(--rose); }
 
   figure { margin: 2rem 0; }
-  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--img-line); border-radius: 3px; }
 
   .img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 2rem 0; }
-  .img-row img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+  .img-row img { width: 100%; height: auto; display: block; border: 1px solid var(--img-line); border-radius: 3px; }
 
-  /* ---------- BOM TABLE ---------- */
-  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+  /* ---------- TABLE ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 1.02rem; }
   th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--line); }
-  th { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  tbody tr:hover { background: var(--pink); }
+  th { color: var(--grey); border-bottom-color: var(--ink); }
+  tbody tr { transition: background 0.2s ease; }
+  tbody tr:hover { background: rgba(248,213,227,0.45); }
 
-  /* ---------- CALLOUT ---------- */
-  .note { background: var(--pink); border-left: 3px solid var(--rose); padding: 1rem 1.3rem; margin: 1.8rem 0; font-size: 0.95rem; border-radius: 0 3px 3px 0; color: #4a352f; }
-  .note strong { color: var(--rose); }
+  /* ---------- CALLOUT (sticky note) ---------- */
+  .note { margin: 2.4rem auto; max-width: 420px; }
+  .note strong { font-weight: 600; }
+
+  /* ---------- STICKY NOTE ---------- */
+  .sticky {
+    position: relative; background: var(--pink); color: var(--ink);
+    font-family: var(--formal); font-style: italic; font-weight: 500; font-size: 1.45rem; line-height: 1.3;
+    padding: 2.1rem 1.6rem 1.7rem; transform: rotate(-2deg);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.05), 0 12px 20px -10px rgba(0,0,0,0.18);
+  }
+  .sticky::before {
+    content: ""; position: absolute; top: -13px; left: 50%; width: 92px; height: 26px;
+    transform: translateX(-50%) rotate(3deg);
+    background: rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
 
   /* ---------- NEXT / FOOTER ---------- */
   .proj-nav { border-top: 1px solid var(--line); margin-top: 4rem; padding: 2.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .proj-nav a { text-decoration: none; color: var(--ink); transition: color 0.2s ease; }
+  .proj-nav a { text-decoration: none; color: var(--ink); font-family: var(--display); font-size: 1.1rem; transition: color 0.2s ease; }
   .proj-nav a:hover { color: var(--rose); }
-  .proj-nav .lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .proj-nav .lbl { color: var(--grey); }
 
-  footer { border-top: 1px solid var(--line); padding: 3rem 0 4rem; color: var(--muted); font-size: 0.82rem; text-align: center; }
-  footer a { color: var(--muted); text-decoration: none; margin: 0 0.75rem; transition: color 0.2s ease; }
+  footer { border-top: 1px solid var(--line); padding: 3rem 0 4rem; color: var(--grey); font-size: 0.95rem; text-align: center; }
+  footer a { color: var(--grey); text-decoration: none; margin: 0 0.75rem; transition: color 0.2s ease; }
   footer a:hover { color: var(--rose); }
 
   @media (max-width: 680px) {
     .wrap, .wrap-wide, nav { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .header-band .wrap { grid-template-columns: 1fr; }
+    .header-band .sub { grid-column: 1; grid-row: auto; margin: 2rem 0.5rem 0.5rem; max-width: 280px; }
     .img-row { grid-template-columns: 1fr; }
     .meta-row { gap: 1.5rem; }
   }
@@ -108,12 +153,12 @@
   <a href="index.html" class="back">&larr; Back to work</a>
 </nav>
 
-<!-- pink header band, full-width feel within wide wrap -->
+<!-- header: title + subtitle sticky note -->
 <div class="header-band">
   <div class="wrap">
-    <div class="eyebrow">Hardware · 2026</div>
+    <div class="eyebrow tags"><a class="tag" href="index.html?tag=mechanical-design" title="See all Mechanical Design projects">Mechanical Design</a><a class="tag" href="index.html?tag=neuroscience" title="See all Neuroscience projects">Neuroscience</a><span class="yr">2026</span></div>
     <h1>Microscale Cranial Window Implant</h1>
-    <p class="sub">0.5mm Cranial Window for Surgical Implantation - Awake Neuroimaging Applications.</p>
+    <p class="sub sticky">0.5mm Cranial Window for Surgical Implantation - Awake Neuroimaging Applications.</p>
     <div class="meta-row">
       <div class="item"><div class="k">Role</div><div class="v">Design for Manufacturing</div></div>
       <div class="item"><div class="k">Tools</div><div class="v">CAD - Fusion360, Technical Drawings</div></div>
@@ -157,7 +202,7 @@
 
     <!-- add drawing here -->
 
-    <!-- <div class="note"> -->
+    <!-- <div class="note sticky"> -->
       <!-- <strong>Design note:</strong> the Arduino ground and the external 6&nbsp;V supply ground must -->
       <!-- share a common ground, or the MOSFET has no shared reference. -->
     <!-- </div> -->

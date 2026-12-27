@@ -6,14 +6,16 @@
 <title>Your Name — Portfolio</title>
 <style>
   :root {
-    --ink: #2a2320;          /* warm near-black (reads well on cream) */
-    --cream: #f5eee2;        /* page background */
-    --cream-deep: #f0e8da;   /* slightly deeper cream for panels */
-    --pink: #fedee1;         /* salmon pink surface */
-    --pink-deep: #facdd2;    /* deeper pink for hovers */
-    --rose: #a34d5a;         /* readable rose — text & links */
-    --muted: #8a7f74;        /* warm grey captions */
-    --line: #e3d9c8;         /* hairline on cream */
+    --ink: #161616;          /* noir black */
+    --cream: #eeeae2;        /* cream-grey paper */
+    --cream-deep: #e1ddd5;   /* deeper grey-cream */
+    --noir: #1a1a1a;         /* charcoal panels */
+    --noir-text: #c9c4bb;    /* soft cream text on charcoal */
+    --pink: #f3b3c6;         /* soft pink accent (on dark) */
+    --pink-deep: #e58aa7;    /* deeper pink accent */
+    --rose: #b8365f;         /* pink accent — text & links on light */
+    --muted: #6b6865;        /* grey captions */
+    --line: #d3cfc7;         /* grey hairline */
     --maxw: 1100px;
   }
 
@@ -46,24 +48,24 @@
   nav .links a:hover { color: var(--rose); border-color: var(--rose); }
   nav .links a.active { border-color: var(--ink); }
 
-  /* ---------- INTRO (pink panel) ---------- */
+  /* ---------- INTRO (charcoal panel) ---------- */
   .intro {
-    background: var(--pink);
+    background: var(--noir);
     margin: 0 0 5rem; padding: 3.5rem; border-radius: 4px;
   }
   .intro-inner { max-width: 640px; }
   .intro h1 {
     font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600;
-    line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 1.5rem; color: var(--ink);
+    line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 1.5rem; color: var(--cream);
   }
-  .intro h1 em { font-style: normal; color: var(--rose); }
-  .intro p { color: #5a4038; max-width: 52ch; }
+  .intro h1 em { font-style: normal; color: var(--pink); }
+  .intro p { color: var(--noir-text); max-width: 52ch; }
   .intro a.contact {
-    display: inline-block; margin-top: 1.5rem; color: var(--ink);
-    text-decoration: none; border-bottom: 2px solid var(--rose); padding-bottom: 1px;
+    display: inline-block; margin-top: 1.5rem; color: var(--cream);
+    text-decoration: none; border-bottom: 2px solid var(--pink); padding-bottom: 1px;
     transition: color 0.2s ease;
   }
-  .intro a.contact:hover { color: var(--rose); }
+  .intro a.contact:hover { color: var(--pink); }
 
   /* ---------- SECTION LABELS ---------- */
   .section-label {
@@ -202,4 +204,4 @@
 
 </div>
 </body>
-</html>
+</html>

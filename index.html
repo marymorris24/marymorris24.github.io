@@ -4,16 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mary Morris — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #2a2320;          /* warm near-black (reads well on cream) */
-    --cream: #f5eee2;        /* page background */
-    --cream-deep: #f0e8da;   /* slightly deeper cream for panels */
-    --pink: #fedee1;         /* salmon pink surface */
-    --pink-deep: #facdd2;    /* deeper pink for hovers */
-    --rose: #a34d5a;         /* readable rose — text & links */
-    --muted: #8a7f74;        /* warm grey captions */
-    --line: #e3d9c8;         /* hairline on cream */
+    --ink: #1f1e1b;          /* black ink */
+    --ink-soft: #3a3833;     /* body text */
+    --cream: #f3f0e6;        /* paper */
+    --grey: #6e6b64;         /* captions, labels */
+    --line: #dcd7ca;         /* grey hairline */
+    --pink: #f8d5e3;         /* pastel sticky-note pink */
+    --rose: #c22d6f;         /* pink links on cream */
+    --img-bg: #f0e8da;       /* image backing (unchanged) */
+    --display: "Lora", Georgia, serif;
+    --serif: "EB Garamond", Garamond, Georgia, serif;
+    --hand: "Caveat", "Segoe Print", cursive;
+    --formal: "Cormorant Garamond", Garamond, Georgia, serif;
     --maxw: 1100px;
   }
 
@@ -21,77 +28,97 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+    background: var(--cream); color: var(--ink-soft);
+    font-family: var(--serif); font-size: 18px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 
   .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 2.5rem; }
 
-  /* ---------- NAV ---------- */
-  nav {
-    display: flex; align-items: baseline; justify-content: space-between;
-    padding: 2.5rem 0 4rem; flex-wrap: wrap; gap: 1rem;
+  .caps, nav .links a, .tag, .chip, .filter-label {
+    font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.16em;
+    font-size: 0.74rem; font-weight: 500;
   }
-  nav .name { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
-  nav .name span { color: var(--rose); }
-  nav .links { display: flex; gap: 2.5rem; }
+
+  /* ---------- MASTHEAD ---------- */
+  header.masthead { text-align: center; padding: 3rem 0 0; }
+  .masthead .name {
+    font-family: var(--formal); font-weight: 500; font-size: clamp(2.5rem, 6.5vw, 3.7rem); letter-spacing: 0.01em;
+    line-height: 1; color: var(--ink); text-decoration: none;
+  }
+  nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 2rem 0 3.5rem; }
+  nav .links { display: flex; justify-content: center; gap: 2.5rem; padding: 0.85rem 0; }
   nav .links a {
     text-decoration: none; color: var(--ink);
-    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
     padding-bottom: 2px; border-bottom: 1px solid transparent;
     transition: color 0.2s ease, border-color 0.2s ease;
   }
   nav .links a:hover { color: var(--rose); border-color: var(--rose); }
   nav .links a.active { border-color: var(--ink); }
 
-  /* ---------- INTRO (pink panel) ---------- */
-  .intro {
-    background: var(--pink);
-    margin: 0 0 5rem; padding: 3.5rem; border-radius: 4px;
-  }
-  .intro-inner { max-width: 640px; }
-  .intro h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600;
-    line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 1.5rem; color: var(--ink);
-  }
-  .intro h1 em { font-style: normal; color: var(--rose); }
-  .intro p { color: #5a4038; max-width: 52ch; }
-  .intro a.contact {
-    display: inline-block; margin-top: 1.5rem; color: var(--ink);
-    text-decoration: none; border-bottom: 2px solid var(--rose); padding-bottom: 1px;
-    transition: color 0.2s ease;
-  }
-  .intro a.contact:hover { color: var(--rose); }
-
-  /* ---------- SECTION LABELS ---------- */
   .section-label {
-    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 2rem; padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; gap: 0.6rem;
-  }
-  .section-label::before {
-    content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pink-deep);
+    font-family: var(--hand); font-weight: 500; font-size: 2.9rem; line-height: 1;
+    color: var(--ink); text-align: center; margin-bottom: 1.6rem;
   }
 
-  /* ---------- WORK GRID ---------- */
-  .grid {
-    display: flex; flex-direction: row; gap: 2rem;
-    overflow-x: auto; scroll-snap-type: x mandatory;
-    padding-bottom: 1.5rem; margin-bottom: 6rem;
-    -webkit-overflow-scrolling: touch;
+  /* ---------- TAGS ---------- */
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .card.feature .tags { justify-content: center; }
+  .tag {
+    display: inline-block; font-size: 0.62rem; letter-spacing: 0.14em; line-height: 1;
+    color: var(--ink-soft); border: 1px solid #cdc8bb; border-radius: 999px;
+    padding: 0.36rem 0.65rem 0.32rem; background: transparent;
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
-  .grid::-webkit-scrollbar { height: 6px; }
-  .grid::-webkit-scrollbar-track { background: var(--line); border-radius: 3px; }
-  .grid::-webkit-scrollbar-thumb { background: var(--pink-deep); border-radius: 3px; }
-  .card {
-    text-decoration: none; color: var(--ink); display: block;
-    flex: 0 0 320px; scroll-snap-align: start;
+  .card .tags .yr { flex-basis: 100%; font-size: 0.85rem; color: var(--grey); margin-top: 0.1rem; }
+
+  /* ---------- TAG FILTER ---------- */
+  .filter { display: none; text-align: center; margin-bottom: 2.8rem; }
+  .js .filter { display: block; }
+  .filter-label { display: block; color: var(--grey); font-size: 0.7rem; margin-bottom: 0.8rem; }
+  .filter-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .chip {
+    font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ink);
+    background: transparent; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 0.55rem 0.85rem 0.5rem; cursor: pointer; line-height: 1;
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
+  .chip .box {
+    width: 0.8rem; height: 0.8rem; border: 1px solid currentColor; border-radius: 2px;
+    display: inline-grid; place-items: center; font-size: 0.65rem; letter-spacing: 0;
+  }
+  .chip .count { color: var(--grey); letter-spacing: 0.05em; }
+  .chip:hover { background: rgba(248,213,227,0.5); }
+  .chip:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .chip[aria-pressed="true"] { background: var(--pink); border-color: var(--rose); }
+  .chip[aria-pressed="true"] .box::after { content: "\2713"; color: var(--rose); font-weight: 600; }
+  .chip.all[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .chip.all[aria-pressed="true"] .count { color: #bdb8ad; }
+  .chip.all .box { display: none; }
+  .filter-status { color: var(--grey); font-size: 0.98rem; font-style: italic; margin-top: 0.9rem; min-height: 1.6em; }
+  .filter-status button {
+    font: inherit; font-style: normal; color: var(--rose); background: none; border: 0;
+    border-bottom: 1px solid var(--rose); cursor: pointer; padding: 0; margin-left: 0.3rem;
+  }
+
+  /* matching projects stand out; others dim but stay visible and clickable */
+  .card { transition: opacity 0.3s ease; }
+  .filtering .card:not(.match) { opacity: 0.32; }
+  .filtering .card:not(.match):hover, .filtering .card:not(.match):focus-visible { opacity: 1; }
+  .filtering .card.match .tag.on { background: var(--pink); border-color: var(--rose); color: var(--ink); }
+
+  /* ---------- EDITORIAL GRID ---------- */
+  .editorial {
+    display: grid; grid-template-columns: 1fr 1.9fr 1fr; gap: 2.75rem;
+    align-items: start; margin-bottom: 6rem;
+  }
+  .col { display: flex; flex-direction: column; gap: 2.75rem; }
+
+  .card { text-decoration: none; color: var(--ink); display: block; }
+  /* image styling unchanged from the previous design */
   .card .thumb {
-    width: 100%; aspect-ratio: 4 / 3; background: var(--cream-deep);
+    width: 100%; aspect-ratio: 4 / 3; background: var(--img-bg);
     overflow: hidden; margin-bottom: 1rem; border-radius: 3px;
   }
   .card .thumb img {
@@ -99,37 +126,50 @@
     transition: transform 0.5s cubic-bezier(.2,.6,.2,1);
   }
   .card:hover .thumb img { transform: scale(1.03); }
-  .card h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.2rem; transition: color 0.2s ease; }
-  .card:hover h3 { color: var(--rose); }
-  .card .meta { color: var(--muted); font-size: 0.85rem; }
 
-  /* ---------- BLOG LIST ---------- */
- /* # .posts { margin-bottom: 6rem; } */
- /* # .post { */
- /* #   display: flex; justify-content: space-between; align-items: baseline; */
- /* #   gap: 2rem; padding: 1.4rem 1rem; border-bottom: 1px solid var(--line); */
- /* #   text-decoration: none; color: var(--ink); border-radius: 3px; */
- /* #   transition: padding-left 0.25s ease, background 0.25s ease; */
- /* # } */
- /* # .post:hover { padding-left: 1.6rem; background: var(--pink); } */
- /* # .post .t { font-weight: 500; transition: color 0.2s ease; } */
-  /* .post:hover .t { color: var(--rose); } */
-  /* .post .d { color: var(--muted); font-size: 0.85rem; white-space: nowrap; } */
+  .card h3 {
+    font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3;
+    color: var(--ink); margin-bottom: 0.3rem; transition: color 0.2s ease;
+  }
+  .card:hover h3 { color: var(--rose); }
+  .card .meta { color: var(--ink-soft); font-size: 0.98rem; line-height: 1.45; }
+  .card .tags { margin-top: 0.6rem; }
+
+  .card.feature { text-align: center; }
+  .card.feature h3 { font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin: 0.6rem 0 0.5rem; }
+  .card.feature .meta { font-size: 1.1rem; font-style: italic; color: var(--grey); }
+
+  /* ---------- STICKY NOTE ---------- */
+  .sticky {
+    position: relative; background: var(--pink); color: var(--ink);
+    font-family: var(--formal); font-style: italic; font-weight: 500; font-size: 1.45rem; line-height: 1.3;
+    padding: 2.1rem 1.6rem 1.7rem; transform: rotate(2.5deg); text-align: center;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.05), 0 12px 20px -10px rgba(0,0,0,0.18);
+  }
+  .sticky::before {
+    content: ""; position: absolute; top: -13px; left: 50%; width: 92px; height: 26px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(255,255,255,0.6); box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .sticky a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .sticky .sm { display: block; margin-top: 0.8rem; font-size: 1.15rem; }
 
   /* ---------- FOOTER ---------- */
   footer {
     border-top: 1px solid var(--line); padding: 3rem 0 4rem;
     display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: 0.82rem;
+    flex-wrap: wrap; gap: 1rem; color: var(--grey); font-size: 0.95rem;
   }
-  footer a { color: var(--muted); text-decoration: none; margin-left: 1.5rem; transition: color 0.2s ease; }
+  footer a { color: var(--grey); text-decoration: none; margin-left: 1.5rem; transition: color 0.2s ease; }
   footer a:hover { color: var(--rose); }
 
-  @media (max-width: 680px) {
+  @media (max-width: 900px) {
+    .editorial { grid-template-columns: 1fr 1fr; }
+    .col-feature { grid-column: 1 / -1; order: -1; }
+  }
+  @media (max-width: 600px) {
     .wrap { padding: 0 1.5rem; }
-    .intro { padding: 2.5rem 1.75rem; }
-    .grid { gap: 1.5rem; }
-    nav { padding-bottom: 3rem; }
+    .editorial { grid-template-columns: 1fr; }
     nav .links { gap: 1.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto; } }
@@ -138,8 +178,11 @@
 <body>
 <div class="wrap">
 
-  <nav>
+  <header class="masthead">
     <a href="index.html" class="name">Mary Morris</a>
+  </header>
+
+  <nav>
     <div class="links">
       <a href="#work" class="active">Work</a>
      <!-- # <a href="#writing">Writing</a> -->
@@ -149,27 +192,50 @@
 
   <section id="work">
     <div class="section-label">Hardware Projects</div>
-    <div class="grid">
-      <a class="card" href="whisker-puff.html">
-        <div class="thumb"><img src="pics/SchematicImagePortfolio.png" alt="Whisker puff device"></div>
-        <h3>Whisker Puff Device</h3>
-        <div class="meta">Pneumatic Stimulation Experimental Rig &middot; 2026</div>
-      </a>
-      <a class="card" href="cranial-window.html">
-        <div class="thumb"><img src="pics/portfolio-glass-v4-without-recession-3-5-inner-diameter.png" alt="Glass Cranial Window Implant"></div>
-        <h3>Glass Cranial Implant</h3>
-        <div class="meta">Microscale Implant for Live Vascular Microscopy Imaging &middot; 2026</div>
-      </a>
-      <a class="card" href="ME4508.html">
-        <div class="thumb"><img src="pics/EngineBlockME4508.png" alt="ME4508 course project"></div>
-        <h3>FEA Coursework</h3>
-        <div class="meta">ME4508: Mechanical Engineering Computation &amp; Design &middot; 2026</div>
-      </a>
-      <a class="card" href="tactility.html">
-        <div class="thumb"><img src="pics/ForgeCAD.png" alt="Tactility hardware project"></div>
-        <h3>Tactility: Assistive Braille Reader</h3>
-        <div class="meta">Refreshable Text-to-Braille Display &middot; 2026</div>
-      </a>
+
+    <div class="filter" role="group" aria-labelledby="filter-label">
+      <span class="filter-label" id="filter-label">Highlight projects by tag</span>
+      <div class="filter-chips" id="filter-chips"></div>
+      <p class="filter-status" id="filter-status" aria-live="polite"></p>
+    </div>
+
+    <div class="editorial">
+      <div class="col">
+        <a class="card" href="cranial-window.html" data-tags="mechanical-design neuroscience">
+          <div class="thumb"><img src="pics/portfolio-glass-v4-without-recession-3-5-inner-diameter.png" alt="Glass Cranial Window Implant"></div>
+          <h3>Glass Cranial Implant</h3>
+          <div class="meta">Microscale Implant for Live Vascular Microscopy Imaging</div>
+          <div class="tags"><span class="tag" data-tag="mechanical-design">Mechanical Design</span><span class="tag" data-tag="neuroscience">Neuroscience</span><span class="yr">2026</span></div>
+        </a>
+        <a class="card" href="ME4508.html" data-tags="mechanical-design fea">
+          <div class="thumb"><img src="pics/EngineBlockME4508.png" alt="ME4508 course project"></div>
+          <h3>FEA Coursework</h3>
+          <div class="meta">ME4508: Mechanical Engineering Computation &amp; Design</div>
+          <div class="tags"><span class="tag" data-tag="mechanical-design">Mechanical Design</span><span class="tag" data-tag="fea">FEA</span><span class="yr">2026</span></div>
+        </a>
+      </div>
+
+      <div class="col col-feature">
+        <a class="card feature" href="whisker-puff.html" data-tags="electrical-design neuroscience">
+          <div class="thumb"><img src="pics/SchematicImagePortfolio.png" alt="Whisker puff device"></div>
+          <h3>Whisker Puff Device</h3>
+          <div class="meta">Pneumatic Stimulation Experimental Rig</div>
+          <div class="tags"><span class="tag" data-tag="electrical-design">Electrical Design</span><span class="tag" data-tag="neuroscience">Neuroscience</span><span class="yr">2026</span></div>
+        </a>
+      </div>
+
+      <div class="col">
+        <a class="card" href="tactility.html" data-tags="electrical-design assistive-technology">
+          <div class="thumb"><img src="pics/ForgeCAD.png" alt="Tactility hardware project"></div>
+          <h3>Tactility: Assistive Braille Reader</h3>
+          <div class="meta">Refreshable Text-to-Braille Display</div>
+          <div class="tags"><span class="tag" data-tag="electrical-design">Electrical Design</span><span class="tag" data-tag="assistive-technology">Assistive Technology</span><span class="yr">2026</span></div>
+        </a>
+        <div class="sticky">
+          Click any project for the full write-up.
+          <span class="sm"><a href="contact.html">Contact &rarr;</a></span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -201,5 +267,94 @@
   </footer>
 
 </div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-tags]'));
+  var tagsOf = function (c) { return c.dataset.tags.split(/\s+/).filter(Boolean); };
+  var grid = document.querySelector('.editorial');
+  var chipsEl = document.getElementById('filter-chips');
+  var statusEl = document.getElementById('filter-status');
+  var total = cards.length;
+
+  // collect tags (with counts) from the cards, so new projects are picked up automatically
+  var counts = {}, order = [];
+  cards.forEach(function (c) {
+    tagsOf(c).forEach(function (t) {
+      if (!counts[t]) { counts[t] = 0; order.push(t); }
+      counts[t]++;
+    });
+  });
+  // display names come from the tag labels on the cards (e.g. assistive-technology -> Assistive Technology)
+  var names = {};
+  document.querySelectorAll('.card .tag[data-tag]').forEach(function (el) { names[el.dataset.tag] = el.textContent; });
+  // preferred button order; any new tags are added after these
+  var PRIORITY = ['mechanical-design', 'electrical-design', 'neuroscience', 'assistive-technology', 'fea'];
+  var rank = function (t) { var i = PRIORITY.indexOf(t); return i < 0 ? PRIORITY.length : i; };
+  order.sort(function (a, b) { return rank(a) - rank(b); });
+  var label = function (t) { return names[t] || t.charAt(0).toUpperCase() + t.slice(1); };
+
+  var selected = [];
+  var params = new URLSearchParams(location.search);
+  (params.get('tag') || '').split(',').forEach(function (t) {
+    t = t.trim().toLowerCase();
+    if (counts[t] && selected.indexOf(t) < 0) selected.push(t);
+  });
+
+  function makeChip(tag, text, count, isAll) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (isAll ? ' all' : '');
+    if (tag) b.dataset.tag = tag;
+    b.innerHTML = '<span class="box" aria-hidden="true"></span>' + text + ' <span class="count">' + count + '</span>';
+    b.addEventListener('click', function () {
+      if (isAll) selected = [];
+      else {
+        var i = selected.indexOf(tag);
+        if (i < 0) selected.push(tag); else selected.splice(i, 1);
+      }
+      render();
+    });
+    chipsEl.appendChild(b);
+    return b;
+  }
+  var allChip = makeChip(null, 'All', total, true);
+  var tagChips = order.map(function (t) { return makeChip(t, label(t), counts[t], false); });
+
+  function render() {
+    var on = selected.length > 0;
+    grid.classList.toggle('filtering', on);
+    allChip.setAttribute('aria-pressed', String(!on));
+    tagChips.forEach(function (b) { b.setAttribute('aria-pressed', String(selected.indexOf(b.dataset.tag) >= 0)); });
+
+    var n = 0;
+    cards.forEach(function (c) {
+      var tags = tagsOf(c);
+      var match = on && tags.some(function (t) { return selected.indexOf(t) >= 0; });
+      c.classList.toggle('match', match);
+      if (match) n++;
+      c.querySelectorAll('.tag').forEach(function (el) { el.classList.toggle('on', selected.indexOf(el.dataset.tag) >= 0); });
+    });
+
+    if (!on) {
+      statusEl.textContent = 'Showing all ' + total + ' projects.';
+    } else {
+      var picked = selected.map(label).join(' or ');
+      statusEl.textContent = 'Highlighting ' + n + ' of ' + total + ' projects tagged ' + picked + '.';
+      var clear = document.createElement('button');
+      clear.type = 'button';
+      clear.textContent = 'Show all';
+      clear.addEventListener('click', function () { selected = []; render(); allChip.focus(); });
+      statusEl.appendChild(clear);
+    }
+
+    var url = new URL(location.href);
+    if (on) url.searchParams.set('tag', selected.join(',')); else url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
+  }
+  render();
+})();
+</script>
 </body>
 </html>
