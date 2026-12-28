@@ -139,6 +139,60 @@
   .card.feature h3 { font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin: 0.6rem 0 0.5rem; }
   .card.feature .meta { font-size: 1.1rem; color: var(--grey); }
 
+  /* ---------- RESEARCH ---------- */
+  #research { border-top: 1px solid var(--line); padding-top: 4.5rem; margin-bottom: 6rem; }
+  .research-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 3rem;
+    align-items: start; max-width: 1020px; margin: 0 auto;
+  }
+  .research { min-width: 0; }
+  .research-full { max-width: 1020px; margin: 2.5rem auto 0; }
+  /* inkblot note: flips over on hover / focus / tap to reveal the back */
+  .sticky.research-note {
+    position: relative; margin-top: -5.5rem; padding: 0; transform: rotate(3deg);
+    background: transparent; box-shadow: none; perspective: 1000px; cursor: pointer; outline: none;
+  }
+  .sticky.research-note::before { z-index: 2; }
+  .flip { display: grid; transition: transform 0.7s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+  .flip .face {
+    grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--pink); padding: 1.2rem 1.2rem 1.6rem;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.05), 0 12px 20px -10px rgba(0,0,0,0.18);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .flip .face img { width: 100%; height: auto; display: block; }
+  .flip .back {
+    transform: rotateY(180deg); text-align: center; padding: 1.4rem 1.4rem 1.3rem;
+    font-size: 1.15rem; line-height: 1.3;
+  }
+  .flip .back .q { display: block; font-weight: 600; font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .research-note:hover .flip, .research-note:focus-visible .flip, .research-note.flipped .flip { transform: rotateY(180deg); }
+  .research-note:focus-visible .face { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .r-group {
+    font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.16em; font-weight: 500;
+    font-size: 0.74rem; color: var(--grey);
+    padding-bottom: 0.7rem; border-bottom: 1px solid var(--ink); margin: 0 0 0.5rem;
+  }
+  .r-group + .entry { border-top: 0; }
+  .research .entry + .r-group { margin-top: 3.5rem; }
+  .entry {
+    display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 1.5rem;
+    padding: 1.8rem 0; border-top: 1px solid var(--line);
+  }
+  .entry .when { font-family: var(--serif); font-size: 0.98rem; color: var(--grey); padding-top: 0.2rem; }
+  .entry h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.3; color: var(--ink); }
+  .entry .where { font-style: italic; color: var(--grey); margin-bottom: 0.7rem; }
+  .entry p { margin-bottom: 0.4rem; }
+  .entry ul { margin: 0 0 0.9rem 1.1rem; }
+  .entry li { margin-bottom: 0.45rem; }
+  .entry li::marker { color: var(--rose); }
+  .entry a { color: var(--rose); text-decoration: none; border-bottom: 1px solid var(--rose); transition: color 0.2s ease; }
+  .entry a:hover { color: var(--ink); }
+  .entry .tags { margin-top: 0.4rem; }
+  /* tags shared across labs: pink outline; tags unique to one lab: subtle ink outline */
+  #research .tag.shared { border-color: var(--rose); color: var(--ink); }
+  #research .tag.unique { border-color: #8f8b82; color: var(--ink); }
+
   /* ---------- STICKY NOTE ---------- */
   .sticky {
     position: relative; background: var(--pink); color: var(--ink);
@@ -164,10 +218,13 @@
   footer a:hover { color: var(--rose); }
 
   @media (max-width: 900px) {
+    .research-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .sticky.research-note { position: relative; top: auto; order: -1; width: min(285px, 100%); margin: 0.5rem auto 0; }
     .editorial { grid-template-columns: 1fr 1fr; }
     .col-feature { grid-column: 1 / -1; order: -1; }
   }
   @media (max-width: 600px) {
+    .entry { grid-template-columns: 1fr; gap: 0.4rem; }
     .wrap { padding: 0 1.5rem; }
     .editorial { grid-template-columns: 1fr; }
     nav .links { gap: 1.5rem; }
@@ -185,6 +242,7 @@
   <nav>
     <div class="links">
       <a href="#work" class="active">Work</a>
+      <a href="#research">Research</a>
      <!-- # <a href="#writing">Writing</a> -->
       <a href="contact.html">Contact</a>
     </div>
@@ -236,6 +294,75 @@
           <span class="sm"><a href="contact.html">Contact &rarr;</a></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="section-label">Research</div>
+
+    <div class="research-layout">
+    <div class="research">
+      <div class="r-group">Awards</div>
+      <article class="entry">
+        <div class="when">2027</div>
+        <div class="what">
+          <h3>AJC Merit Scholar</h3>
+          <div class="where">Northeastern University</div>
+          <p>Awarded funding to pursue 6 months of full-time research in the lab of a Northeastern University faculty member.</p>
+        </div>
+      </article>
+    </div>
+    <aside class="research-note sticky" id="rorschach" tabindex="0">
+      <div class="flip">
+        <div class="face front"><img src="pics/research-inkblot-2.png" alt="Symmetrical grey inkblot on cream paper"></div>
+        <div class="face back">
+          <span class="q">Surprise Rorschach! What do you see?</span>
+          I aim to understand and treat the mind/brain (which I believe governs our human experience) with maximally safe and effective technologies.
+        </div>
+      </div>
+    </aside>
+    </div>
+
+    <div class="research research-full">
+      <div class="r-group">Positions</div>
+      <article class="entry">
+        <div class="when">2026 &ndash; Present</div>
+        <div class="what">
+          <h3>Co-op / Research Assistant</h3>
+          <div class="where">Sonmezoglu Lab, Northeastern University</div>
+          <ul>
+            <li>Designing and fabricating piezoelectric antennas and electromagnetic transmitter-receiver systems for wireless, microscale biomedical implants.</li>
+            <li>Conducting electrical testing experiments to optimize device performance, and using 3D CAD to design and 3D print experimental rigs.</li>
+          </ul>
+          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Brain Implants</span><span class="tag">Wireless</span><span class="tag">Electronics</span><span class="tag">Microfabrication</span><span class="tag">Electromagnetic Design</span><span class="tag">Rig Design</span><span class="tag">Micro/Nano</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">2026</div>
+        <div class="what">
+          <h3>Co-op</h3>
+          <div class="where">Gu Lab, Harvard Medical School</div>
+          <ul>
+            <li>Developed numerous automated image-segmentation pipelines using tools including Python, U-Net architecture, and MATLAB for 3D reconstructions of electron microscopy and fluorescence microscopy images, with applications in characterizing cell morphology, cell density, and blood vessel dilation.</li>
+            <li>Prototyped a custom <a href="whisker-puff.html">pneumatic stimulation device</a> using Arduino for in vivo experiments. The device is actively in use by researchers for sensory stimulation during live brain imaging experiments.</li>
+            <li>Designed and iterated <a href="cranial-window.html">microscale glass cranial implants</a> with Fusion 360 CAD for neuroimaging.</li>
+          </ul>
+          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Computation</span><span class="tag">Computer Vision</span><span class="tag">ML</span><span class="tag">Neuroimaging</span><span class="tag">Rig Design</span><span class="tag">Micro/Nano</span></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">2025</div>
+        <div class="what">
+          <h3>Research Assistant</h3>
+          <div class="where">SUN Lab, Northeastern University</div>
+          <ul>
+            <li>Developed a computational simulation environment with digital filtering and signal processing to characterize the fluid dynamic behavior of therapeutic agents (microbubbles) in Focused Ultrasound Stimulation (FUS), a targeted drug delivery treatment to the brain, under varying simulated ultrasound pressure conditions.</li>
+          </ul>
+          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Acoustics</span><span class="tag">Signal Processing</span><span class="tag">Computation</span><span class="tag">Mathematical Modeling</span><span class="tag">Micro/Nano</span></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -354,6 +481,30 @@
     history.replaceState(null, '', url);
   }
   render();
+
+  // tap to flip the Rorschach note on touch screens
+  var ink = document.getElementById('rorschach');
+  if (ink) ink.addEventListener('click', function () { ink.classList.toggle('flipped'); });
+
+  // research: mark tags shared across labs vs unique to one lab; shared ones go first
+  var entries = document.querySelectorAll('#research .entry .tags');
+  var seen = {};
+  entries.forEach(function (box) {
+    box.querySelectorAll('.tag').forEach(function (t) {
+      var k = t.textContent.trim().toLowerCase();
+      seen[k] = (seen[k] || 0) + 1;
+    });
+  });
+  entries.forEach(function (box) {
+    var list = Array.prototype.slice.call(box.querySelectorAll('.tag'));
+    list.forEach(function (t) {
+      var shared = seen[t.textContent.trim().toLowerCase()] > 1;
+      t.classList.add(shared ? 'shared' : 'unique');
+      if (shared) t.title = 'Shared across labs'; else t.title = 'Unique to this lab';
+    });
+    list.filter(function (t) { return t.classList.contains('unique'); })
+        .forEach(function (t) { box.appendChild(t); });
+  });
 })();
 </script>
 </body>
