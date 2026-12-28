@@ -126,6 +126,7 @@
     transition: transform 0.5s cubic-bezier(.2,.6,.2,1);
   }
   .card:hover .thumb img { transform: scale(1.03); }
+  .card .thumb.placeholder { display: grid; place-items: center; border: 1px dashed #cdc8bb; font-family: var(--hand); font-size: 1.4rem; color: var(--grey); }
 
   .card h3 {
     font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3;
@@ -241,7 +242,7 @@
 
   <nav>
     <div class="links">
-      <a href="#work" class="active">Work</a>
+      <a href="#work" class="active">Projects</a>
       <a href="#research">Research</a>
      <!-- # <a href="#writing">Writing</a> -->
       <a href="contact.html">Contact</a>
@@ -289,6 +290,12 @@
           <div class="meta">Refreshable Text-to-Braille Display</div>
           <div class="tags"><span class="tag" data-tag="electrical-design">Electrical Design</span><span class="tag" data-tag="assistive-technology">Assistive Technology</span><span class="yr">2026</span></div>
         </a>
+        <a class="card" href="knee-osteotomy.html" data-tags="mechanical-design biomechanics fea">
+          <div class="thumb"><img src="pics/knee-sketch-tibia.png" alt="Sketch of the knee osteotomy plate on a model tibia"></div>
+          <h3>Knee Osteotomy Surgical Implant</h3>
+          <div class="meta">Biomechanics Course Project, Northeastern University</div>
+          <div class="tags"><span class="tag" data-tag="mechanical-design">Mechanical Design</span><span class="tag" data-tag="biomechanics">Biomechanics</span><span class="tag" data-tag="fea">FEA</span><span class="yr">2026</span></div>
+        </a>
         <div class="sticky">
           Click any project for the full write-up.
           <span class="sm"><a href="contact.html">Contact &rarr;</a></span>
@@ -334,7 +341,7 @@
             <li>Designing and fabricating piezoelectric antennas and electromagnetic transmitter-receiver systems for wireless, microscale biomedical implants.</li>
             <li>Conducting electrical testing experiments to optimize device performance, and using 3D CAD to design and 3D print experimental rigs.</li>
           </ul>
-          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Brain Implants</span><span class="tag">Wireless</span><span class="tag">Electronics</span><span class="tag">Microfabrication</span><span class="tag">Electromagnetic Design</span><span class="tag">Rig Design</span><span class="tag">Micro/Nano</span></div>
+          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Implants</span><span class="tag">Brain-Computer Interfaces</span><span class="tag">Wireless</span><span class="tag">Electronics</span><span class="tag">Microfabrication</span><span class="tag">Electromagnetic Design</span><span class="tag">Rig Design</span><span class="tag">Micro/Nano</span></div>
         </div>
       </article>
 
@@ -348,7 +355,7 @@
             <li>Prototyped a custom <a href="whisker-puff.html">pneumatic stimulation device</a> using Arduino for in vivo experiments. The device is actively in use by researchers for sensory stimulation during live brain imaging experiments.</li>
             <li>Designed and iterated <a href="cranial-window.html">microscale glass cranial implants</a> with Fusion 360 CAD for neuroimaging.</li>
           </ul>
-          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Computation</span><span class="tag">Computer Vision</span><span class="tag">ML</span><span class="tag">Neuroimaging</span><span class="tag">Rig Design</span><span class="tag">Micro/Nano</span></div>
+          <div class="tags"><span class="tag">Neuroscience</span><span class="tag">Implants</span><span class="tag">Computation</span><span class="tag">Computer Vision</span><span class="tag">ML</span><span class="tag">Neuroimaging</span><span class="tag">Rig Design</span><span class="tag">Micro/Nano</span></div>
         </div>
       </article>
 
@@ -417,7 +424,7 @@
   var names = {};
   document.querySelectorAll('.card .tag[data-tag]').forEach(function (el) { names[el.dataset.tag] = el.textContent; });
   // preferred button order; any new tags are added after these
-  var PRIORITY = ['mechanical-design', 'electrical-design', 'neuroscience', 'assistive-technology', 'fea'];
+  var PRIORITY = ['mechanical-design', 'electrical-design', 'neuroscience', 'biomechanics', 'assistive-technology', 'fea'];
   var rank = function (t) { var i = PRIORITY.indexOf(t); return i < 0 ? PRIORITY.length : i; };
   order.sort(function (a, b) { return rank(a) - rank(b); });
   var label = function (t) { return names[t] || t.charAt(0).toUpperCase() + t.slice(1); };
